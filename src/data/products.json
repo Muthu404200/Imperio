@@ -1,0 +1,154 @@
+[
+  {
+    "id": "prod-001",
+    "name": "Obsidian Chronograph",
+    "slug": "obsidian-chronograph",
+    "price": 69999,
+    "originalPrice": 89999,
+    "description": "A masterpiece of modern horology. The Obsidian Chronograph features a matte black titanium case, sapphire crystal, and an intricate automatic movement visible through the exhibition case back.",
+    "category": "Watches",
+    "images": [
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=800&auto=format&fit=crop"
+    ],
+    "sizes": ["One Size"],
+    "colors": ["Black", "Silver"],
+    "features": ["Titanium Case", "Sapphire Crystal", "Automatic Movement", "Water Resistant 100m"],
+    "inStock": true,
+    "isNew": true,
+    "isTrending": true
+  },
+  {
+    "id": "prod-002",
+    "name": "Midnight Onyx Sneakers",
+    "slug": "midnight-onyx-sneakers",
+    "price": 24999,
+    "originalPrice": null,
+    "description": "Elevate your streetwear with the Midnight Onyx Sneakers. Crafted from premium Italian leather with subtle suede accents and a custom molded sole for supreme comfort.",
+    "category": "Shoes",
+    "images": [
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=800&auto=format&fit=crop"
+    ],
+    "sizes": ["UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"],
+    "colors": ["Black", "White"],
+    "features": ["Italian Leather", "Suede Accents", "Molded Sole", "Handcrafted"],
+    "inStock": true,
+    "isNew": false,
+    "isTrending": true
+  },
+  {
+    "id": "prod-003",
+    "name": "Essential Silk Blend T-Shirt",
+    "slug": "essential-silk-blend-t-shirt",
+    "price": 11999,
+    "originalPrice": null,
+    "description": "The ultimate luxury basic. Our Essential T-Shirt is woven from a proprietary blend of Pima cotton and mulberry silk, offering unparalleled softness and a perfect drape.",
+    "category": "T-Shirts",
+    "images": [
+      "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop"
+    ],
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": ["Black", "Charcoal", "White"],
+    "features": ["Pima Cotton & Silk Blend", "Tailored Fit", "Pre-shrunk", "Breathable"],
+    "inStock": true,
+    "isNew": false,
+    "isTrending": false
+  },
+  {
+    "id": "prod-004",
+    "name": "Aura Tourbillon Watch",
+    "slug": "aura-tourbillon-watch",
+    "price": 349999,
+    "originalPrice": null,
+    "description": "The pinnacle of luxury watchmaking. The Aura Tourbillon boasts an exposed tourbillon complication at 6 o'clock, housed in a rose gold PVD coated stainless steel case.",
+    "category": "Watches",
+    "images": [
+      "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1587836374828-cb4387df3eb7?q=80&w=800&auto=format&fit=crop"
+    ],
+    "sizes": ["One Size"],
+    "colors": ["Rose Gold", "Black"],
+    "features": ["Tourbillon Movement", "Rose Gold PVD", "Alligator Leather Strap", "Limited Edition"],
+    "inStock": true,
+    "isNew": true,
+    "isTrending": false
+  },
+  {
+    "id": "prod-005",
+    "name": "Shadow High-Top Trainers",
+    "slug": "shadow-high-top-trainers",
+    "price": 21999,
+    "originalPrice": 27999,
+    "description": "A modern silhouette meets premium materials. The Shadow High-Top Trainers feature a mixed material upper, padded collar, and a semi-translucent outsole.",
+    "category": "Shoes",
+    "images": [
+      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop"
+    ],
+    "sizes": ["UK 8", "UK 9", "UK 10", "UK 11"],
+    "colors": ["Dark Grey", "Black"],
+    "features": ["High-Top Silhouette", "Mixed Material Upper", "Translucent Outsole", "Ankle Support"],
+    "inStock": true,
+    "isNew": false,
+    "isTrending": true
+  },
+  {
+    "id": "prod-006",
+    "name": "Monogram Heavyweight Tee",
+    "slug": "monogram-heavyweight-tee",
+    "price": 14999,
+    "originalPrice": null,
+    "description": "A statement piece for any wardrobe. This heavyweight cotton tee features an understated, tonal embroidered monogram on the chest and an oversized, relaxed fit.",
+    "category": "T-Shirts",
+    "images": [
+      "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?q=80&w=800&auto=format&fit=crop"
+    ],
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": ["Black", "Navy"],
+    "features": ["Heavyweight Cotton", "Oversized Fit", "Tonal Embroidery", "Drop Shoulder"],
+    "inStock": true,
+    "isNew": true,
+    "isTrending": true
+  },
+  {
+    "id": "prod-007",
+    "name": "Phantom Minimalist Watch",
+    "slug": "phantom-minimalist-watch",
+    "price": 27999,
+    "originalPrice": null,
+    "description": "Elegance in simplicity. The Phantom features an ultra-thin profile, a stark black dial with no indices, and a smooth Milanese mesh bracelet.",
+    "category": "Watches",
+    "images": [
+      "https://images.unsplash.com/photo-1508656961512-4ee1086e3f3b?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=800&auto=format&fit=crop"
+    ],
+    "sizes": ["One Size"],
+    "colors": ["Matte Black"],
+    "features": ["Ultra-thin Case", "Minimalist Dial", "Milanese Mesh Bracelet", "Quartz Movement"],
+    "inStock": true,
+    "isNew": false,
+    "isTrending": false
+  },
+  {
+    "id": "prod-008",
+    "name": "Apex Leather Boots",
+    "slug": "apex-leather-boots",
+    "price": 32999,
+    "originalPrice": 38999,
+    "description": "Built for the urban explorer. The Apex Leather Boots are crafted from water-resistant full-grain leather, featuring a rugged lug sole and gunmetal hardware.",
+    "category": "Shoes",
+    "images": [
+      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1605812860427-4024433a70fd?q=80&w=800&auto=format&fit=crop"
+    ],
+    "sizes": ["UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"],
+    "colors": ["Black", "Dark Brown"],
+    "features": ["Full-grain Leather", "Water-resistant", "Lug Sole", "Gunmetal Hardware"],
+    "inStock": true,
+    "isNew": true,
+    "isTrending": false
+  }
+]
