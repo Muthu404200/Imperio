@@ -42,6 +42,23 @@ interface RazorpayOptions {
   modal?: {
     ondismiss?: () => void;
   };
+  // Official Razorpay display config — controls payment method ordering.
+  // On mobile, placing the UPI block first causes the SDK to surface
+  // UPI Intent (Google Pay / PhonePe / Paytm etc.) as the primary option.
+  // On desktop the SDK ignores intent and shows the QR automatically.
+  config?: {
+    display?: {
+      blocks?: Record<
+        string,
+        {
+          name: string;
+          instruments: Array<{ method: string }>;
+        }
+      >;
+      sequence?: string[];
+      preferences?: { show_default_blocks?: boolean };
+    };
+  };
 }
 
 interface RazorpaySuccessResponse {
@@ -253,6 +270,13 @@ export default function CheckoutPage() {
       throw new Error("Razorpay key is not configured");
     }
 
+    // Normalize phone: strip spaces, dashes, parentheses so that Razorpay's
+    // UPI intent eligibility check receives a clean number (e.g. +919876543210).
+    // A blank or malformed contact causes the SDK to skip intent and show QR.
+    const normalizedPhone = orderPayload.phone
+      .trim()
+      .replace(/[\s\-().]/g, ""); // keep digits and leading +
+
     const options: RazorpayOptions = {
       key: keyId,
       amount,
@@ -263,9 +287,43 @@ export default function CheckoutPage() {
       prefill: {
         name: orderPayload.name,
         email: orderPayload.email,
-        contact: orderPayload.phone,
+        // Normalized phone ensures Razorpay's UPI intent eligibility passes
+        contact: normalizedPhone,
       },
       theme: { color: "#C9A96E" }, // matches --accent in globals.css
+      // ── Mobile UPI optimization ──────────────────────────────────────────
+      // Razorpay Standard Checkout is fully responsive:
+      //   • Desktop → UPI QR code (unchanged, automatic)
+      //   • Mobile  → UPI Intent: Google Pay / PhonePe / Paytm / etc.
+      //
+      // config.display places the UPI block first in the payment method
+      // sequence so intent apps are the primary option on mobile without
+      // hiding any other payment methods (show_default_blocks: false means
+      // only our declared blocks are shown — all methods are still listed
+      // within those blocks).
+      config: {
+        display: {
+          blocks: {
+            upi: {
+              name: "Pay via UPI",
+              instruments: [{ method: "upi" }],
+            },
+            other: {
+              name: "Other Payment Methods",
+              instruments: [
+                { method: "card" },
+                { method: "netbanking" },
+                { method: "wallet" },
+                { method: "emi" },
+              ],
+            },
+          },
+          // UPI block is displayed first; other methods follow
+          sequence: ["block.upi", "block.other"],
+          // false → our two blocks are the only ones shown (no duplicates)
+          preferences: { show_default_blocks: false },
+        },
+      },
       handler: async (response: RazorpaySuccessResponse) => {
         // Step 3 – Verify payment & persist order
         await handlePaymentSuccess(response, orderPayload);
