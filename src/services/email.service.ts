@@ -214,29 +214,14 @@ function buildCustomerEmailHtml(payload: OrderEmailPayload): string {
                     <span style="color:#e5e5e5;font-size:13px;">${formatCurrency(subtotal)}</span>
                   </td>
                 </tr>
-                ${tax > 0 ? `<tr>
-                  <td style="padding:12px 20px;border-bottom:1px solid #2a2a2a;">
-                    <span style="color:#aaa;font-size:13px;">GST (18%)</span>
-                  </td>
-                  <td style="padding:12px 20px;border-bottom:1px solid #2a2a2a;text-align:right;">
-                    <span style="color:#e5e5e5;font-size:13px;">${formatCurrency(tax)}</span>
-                  </td>
-                </tr>` : ""}
-                ${shippingFee > 0 ? `<tr>
+                <tr>
                   <td style="padding:12px 20px;border-bottom:1px solid #2a2a2a;">
                     <span style="color:#aaa;font-size:13px;">Shipping</span>
                   </td>
                   <td style="padding:12px 20px;border-bottom:1px solid #2a2a2a;text-align:right;">
                     <span style="color:#e5e5e5;font-size:13px;">${formatCurrency(shippingFee)}</span>
                   </td>
-                </tr>` : `<tr>
-                  <td style="padding:12px 20px;border-bottom:1px solid #2a2a2a;">
-                    <span style="color:#aaa;font-size:13px;">Shipping</span>
-                  </td>
-                  <td style="padding:12px 20px;border-bottom:1px solid #2a2a2a;text-align:right;">
-                    <span style="color:#4ade80;font-size:13px;">Complimentary</span>
-                  </td>
-                </tr>`}
+                </tr>
                 ${discount > 0 ? `<tr>
                   <td style="padding:12px 20px;border-bottom:1px solid #2a2a2a;">
                     <span style="color:#aaa;font-size:13px;">Discount</span>
@@ -291,8 +276,8 @@ function buildCustomerEmailHtml(payload: OrderEmailPayload): string {
             <td style="background:#111111;border-radius:0 0 12px 12px;padding:32px 40px;text-align:center;border-top:1px solid #2a2a2a;">
               <p style="margin:0 0 8px;color:#c9a84c;font-size:16px;font-weight:700;letter-spacing:4px;text-transform:uppercase;">IMPERIO</p>
               <p style="margin:0 0 16px;color:#666;font-size:12px;line-height:1.8;">
-                📧 support@imperio.com &nbsp;|&nbsp; 📞 +91 98765 43210<br/>
-                123 Fashion Street, Chennai, Tamil Nadu – 600001, India
+                📧 imperio0718@gmail.com &nbsp;|&nbsp; 📞 +91 93846 22007<br/>
+                No /2 Bearer Street, Sethakthi Nagar, Chennai – 600001, India
               </p>
               <p style="margin:0;color:#444;font-size:11px;line-height:1.7;">
                 This is an automated order confirmation email. Please do not reply to this email.<br/>

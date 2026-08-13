@@ -16,9 +16,10 @@ export default function CartPage() {
   const { items, removeItem, updateQuantity, subtotal } = useCart();
   const [couponCode, setCouponCode] = React.useState("");
 
-  const tax = Math.round(subtotal * 0.18); // 18% GST – rounded to whole rupees (matches checkout page)
-  const shipping = subtotal > 2000 ? 0 : 150;
-  const total = subtotal + tax + shipping;
+  // Shipping: ₹70 inside Tamil Nadu, ₹110 outside Tamil Nadu.
+  // State is unknown at cart stage — show ₹70 (TN default) which updates at checkout.
+  const shipping = 70;
+  const total = subtotal + shipping;
 
   if (items.length === 0) {
     return (
@@ -118,12 +119,8 @@ export default function CartPage() {
                 <span>{formatPrice(subtotal)}</span>
               </div>
               <div className="flex justify-between text-gray-300">
-                <span>Estimated GST (18%)</span>
-                <span>{formatPrice(tax)}</span>
-              </div>
-              <div className="flex justify-between text-gray-300">
                 <span>Shipping</span>
-                <span>{shipping === 0 ? "Complimentary" : formatPrice(shipping)}</span>
+                <span>{formatPrice(shipping)}</span>
               </div>
             </div>
 
@@ -139,7 +136,7 @@ export default function CartPage() {
             </Link>
 
             <p className="text-center text-xs text-gray-500 mt-6">
-              Taxes and shipping calculated at checkout.
+              Exact shipping calculated at checkout based on your state.
             </p>
           </div>
         </div>

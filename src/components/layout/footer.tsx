@@ -77,15 +77,15 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-gray-400">
                 <MapPin className="w-5 h-5 text-accent shrink-0" />
-                <span className="text-sm">123 Anna Salai, Thousand Lights,<br />Chennai, Tamil Nadu 600006, India</span>
+                <span className="text-sm">No /2 Bearer Street, Sethakthi Nagar,<br />Chennai - 600001, India</span>
               </li>
               <li className="flex items-center gap-3 text-gray-400">
                 <Phone className="w-5 h-5 text-accent shrink-0" />
-                <span className="text-sm">+91 44 2852 1234</span>
+                <span className="text-sm">+91 93846 22007</span>
               </li>
               <li className="flex items-center gap-3 text-gray-400">
                 <Mail className="w-5 h-5 text-accent shrink-0" />
-                <span className="text-sm">concierge@luxefashion.in</span>
+                <span className="text-sm">imperio0718@gmail.com</span>
               </li>
             </ul>
           </div>
@@ -93,7 +93,7 @@ export function Footer() {
 
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-xs tracking-wider uppercase">
-            &copy; {new Date().getFullYear()} Luxe Fashion. All rights reserved.
+            &copy; {new Date().getFullYear()} Imperio. All rights reserved.
           </p>
           <div className="flex gap-4">
             <Link href="/privacy" className="text-gray-500 hover:text-accent text-xs uppercase tracking-wider transition-colors">Privacy Policy</Link>

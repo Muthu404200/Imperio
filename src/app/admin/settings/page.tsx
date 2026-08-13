@@ -43,7 +43,7 @@ export default function SettingsPage() {
     },
     {
       label: "Default Shipping",
-      value: "Complimentary",
+      value: "₹70 (TN) / ₹110 (Outside TN)",
       status: "ok",
     },
     {

@@ -9,14 +9,48 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react";
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isSent, setIsSent] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Form field refs to read values on submit
+  const firstNameRef = React.useRef<HTMLInputElement>(null);
+  const lastNameRef = React.useRef<HTMLInputElement>(null);
+  const emailRef = React.useRef<HTMLInputElement>(null);
+  const subjectRef = React.useRef<HTMLSelectElement>(null);
+  const messageRef = React.useRef<HTMLTextAreaElement>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    setError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    const firstName = firstNameRef.current?.value?.trim() ?? "";
+    const lastName = lastNameRef.current?.value?.trim() ?? "";
+    const email = emailRef.current?.value?.trim() ?? "";
+    const subject = subjectRef.current?.value ?? "Order Inquiry";
+    const message = messageRef.current?.value?.trim() ?? "";
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ firstName, lastName, email, subject, message }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Failed to send message. Please try again.");
+      }
+
       setIsSent(true);
-    }, 1500);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to send message. Please try again.";
+      setError(msg);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputClass = "w-full bg-dark-gray/50 border border-white/10 rounded-sm px-4 py-3 focus:outline-none focus:border-accent text-sm tracking-wide transition-colors placeholder:text-gray-600";
@@ -45,32 +79,37 @@ export default function ContactPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
+              {error && (
+                <div className="p-4 bg-red-950/60 border border-red-500/50 rounded-sm text-red-300 text-sm">
+                  {error}
+                </div>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className={labelClass}>First Name</label>
-                  <input type="text" required className={inputClass} placeholder="First name" />
+                  <input ref={firstNameRef} type="text" required className={inputClass} placeholder="First name" />
                 </div>
                 <div>
                   <label className={labelClass}>Last Name</label>
-                  <input type="text" required className={inputClass} placeholder="Last name" />
+                  <input ref={lastNameRef} type="text" required className={inputClass} placeholder="Last name" />
                 </div>
               </div>
               <div>
                 <label className={labelClass}>Email Address</label>
-                <input type="email" required className={inputClass} placeholder="Enter your email" />
+                <input ref={emailRef} type="email" required className={inputClass} placeholder="Enter your email" />
               </div>
               <div>
                 <label className={labelClass}>Subject</label>
-                <select className={inputClass}>
+                <select ref={subjectRef} className={inputClass}>
                   <option>Order Inquiry</option>
                   <option>Product Information</option>
-                  <option>Returns & Exchanges</option>
+                  <option>Returns &amp; Exchanges</option>
                   <option>Other</option>
                 </select>
               </div>
               <div>
                 <label className={labelClass}>Message</label>
-                <textarea required rows={6} className={inputClass} placeholder="How can we help you?" />
+                <textarea ref={messageRef} required rows={6} className={inputClass} placeholder="How can we help you?" />
               </div>
               <Button type="submit" size="lg" className="w-full sm:w-auto px-12" isLoading={isSubmitting}>
                 Send Message
@@ -88,21 +127,21 @@ export default function ContactPage() {
                 <MapPin className="w-6 h-6 text-accent shrink-0" />
                 <div>
                   <h4 className="font-semibold uppercase tracking-wider text-sm mb-2">Chennai Flagship (Tamil Nadu)</h4>
-                  <p className="text-gray-400 text-sm leading-relaxed">123 Anna Salai, Thousand Lights<br />Chennai, Tamil Nadu 600006<br />India</p>
+                  <p className="text-gray-400 text-sm leading-relaxed">No /2 Bearer Street, Sethakthi Nagar<br />Chennai - 600001<br />India</p>
                 </div>
               </div>
               <div className="flex gap-4">
                 <Phone className="w-6 h-6 text-accent shrink-0" />
                 <div>
                   <h4 className="font-semibold uppercase tracking-wider text-sm mb-2">Telephone</h4>
-                  <p className="text-gray-400 text-sm leading-relaxed">+91 44 2852 1234<br />Toll-free within India</p>
+                  <p className="text-gray-400 text-sm leading-relaxed">+91 93846 22007</p>
                 </div>
               </div>
               <div className="flex gap-4">
                 <Mail className="w-6 h-6 text-accent shrink-0" />
                 <div>
                   <h4 className="font-semibold uppercase tracking-wider text-sm mb-2">Email</h4>
-                  <p className="text-gray-400 text-sm leading-relaxed">concierge@luxefashion.in</p>
+                  <p className="text-gray-400 text-sm leading-relaxed">imperio0718@gmail.com</p>
                 </div>
               </div>
               <div className="flex gap-4">
