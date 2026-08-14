@@ -79,9 +79,12 @@ export function Footer() {
                 <MapPin className="w-5 h-5 text-accent shrink-0" />
                 <span className="text-sm">No /2 Bearer Street, Sethakthi Nagar,<br />Chennai - 600001, India</span>
               </li>
-              <li className="flex items-center gap-3 text-gray-400">
-                <Phone className="w-5 h-5 text-accent shrink-0" />
-                <span className="text-sm">+91 93846 22007</span>
+              <li className="flex items-start gap-3 text-gray-400">
+                <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <span className="text-sm">
+                  <a href="tel:+919551666436" className="hover:text-accent transition-colors block">+91 95516 66436</a>
+                  <a href="tel:+919384622007" className="hover:text-accent transition-colors block">+91 93846 22007</a>
+                </span>
               </li>
               <li className="flex items-center gap-3 text-gray-400">
                 <Mail className="w-5 h-5 text-accent shrink-0" />

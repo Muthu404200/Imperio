@@ -48,7 +48,7 @@ export default function SettingsPage() {
     },
     {
       label: "Return Policy",
-      value: "30 Days",
+      value: "7 Days",
       status: "ok",
     },
   ];

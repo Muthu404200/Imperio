@@ -276,7 +276,7 @@ function buildCustomerEmailHtml(payload: OrderEmailPayload): string {
             <td style="background:#111111;border-radius:0 0 12px 12px;padding:32px 40px;text-align:center;border-top:1px solid #2a2a2a;">
               <p style="margin:0 0 8px;color:#c9a84c;font-size:16px;font-weight:700;letter-spacing:4px;text-transform:uppercase;">IMPERIO</p>
               <p style="margin:0 0 16px;color:#666;font-size:12px;line-height:1.8;">
-                📧 imperio0718@gmail.com &nbsp;|&nbsp; 📞 +91 93846 22007<br/>
+                📧 imperio0718@gmail.com &nbsp;|&nbsp; 📞 +91 95516 66436 / +91 93846 22007<br/>
                 No /2 Bearer Street, Sethakthi Nagar, Chennai – 600001, India
               </p>
               <p style="margin:0;color:#444;font-size:11px;line-height:1.7;">

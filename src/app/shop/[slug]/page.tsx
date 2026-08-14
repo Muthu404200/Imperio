@@ -98,6 +98,12 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ slug:
     .filter((p) => p.category === categoryName && p.id !== product.id)
     .slice(0, 4);
 
+  // Determine out-of-stock status using the backend stock field as source of truth
+  const isOutOfStock =
+    product.stock === 0 ||
+    product.soldOut === true ||
+    product.status === "Sold Out";
+
   // Schema.org JSON-LD structured data for SEO
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://imperio.com";
   const jsonLd = {
@@ -112,7 +118,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ slug:
       url: `${baseUrl}/shop/${product.slug}`,
       priceCurrency: "INR",
       price: product.price,
-      availability: product.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+      availability: isOutOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
     },
   };
 
@@ -250,28 +256,36 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ slug:
 
           {/* Actions */}
           <div className="flex flex-col sm:flex-row gap-4 mb-10">
-            <div className="flex items-center border border-white/20 rounded-sm w-fit shrink-0">
-              <button
-                onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                className="p-3 text-gray-400 hover:text-white transition-colors"
-                aria-label="Decrease quantity"
-              >
-                <Minus className="w-5 h-5" />
-              </button>
-              <span className="w-12 text-center font-semibold">{quantity}</span>
-              <button
-                onClick={() => setQuantity(quantity + 1)}
-                className="p-3 text-gray-400 hover:text-white transition-colors"
-                aria-label="Increase quantity"
-              >
-                <Plus className="w-5 h-5" />
-              </button>
-            </div>
+            {isOutOfStock ? (
+              <div className="flex-1 flex items-center justify-center gap-3 py-4 border border-red-500/50 rounded-sm bg-red-950/20">
+                <span className="text-red-400 font-semibold uppercase tracking-widest text-sm">Out of Stock</span>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center border border-white/20 rounded-sm w-fit shrink-0">
+                  <button
+                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    className="p-3 text-gray-400 hover:text-white transition-colors"
+                    aria-label="Decrease quantity"
+                  >
+                    <Minus className="w-5 h-5" />
+                  </button>
+                  <span className="w-12 text-center font-semibold">{quantity}</span>
+                  <button
+                    onClick={() => setQuantity(quantity + 1)}
+                    className="p-3 text-gray-400 hover:text-white transition-colors"
+                    aria-label="Increase quantity"
+                  >
+                    <Plus className="w-5 h-5" />
+                  </button>
+                </div>
 
-            <Button onClick={handleAddToCart} className="flex-1 shadow-xl shadow-accent/20">
-              <ShoppingBag className="w-5 h-5 mr-3" />
-              Add to Cart
-            </Button>
+                <Button onClick={handleAddToCart} className="flex-1 shadow-xl shadow-accent/20">
+                  <ShoppingBag className="w-5 h-5 mr-3" />
+                  Add to Cart
+                </Button>
+              </>
+            )}
 
             <button
               onClick={handleWishlist}
@@ -295,7 +309,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ slug:
             </div>
             <div className="flex items-center gap-3 text-gray-400">
               <RotateCcw className="w-5 h-5 text-accent" />
-              <span className="text-sm tracking-wide">30-Day Returns</span>
+              <span className="text-sm tracking-wide">7-Day Returns</span>
             </div>
             <div className="flex items-center gap-3 text-gray-400">
               <ShieldCheck className="w-5 h-5 text-accent" />

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import dbConnect from "@/lib/mongodb";
 import Order from "@/models/Order";
+import Product from "@/models/Product";
 import {
   sendCustomerOrderConfirmation,
   sendAdminOrderNotification,
@@ -143,6 +144,54 @@ export async function POST(req: NextRequest) {
       discount = 0,
       total,
     } = orderPayload;
+
+    // ── 4. Stock validation — reject if any item is out of stock ──────────────
+    for (const item of items) {
+      const productId = item.product ?? item._id ?? item.id;
+      if (!productId) continue;
+
+      let dbProduct = null;
+      // Try MongoDB ObjectId lookup first, then slug
+      if (/^[0-9a-fA-F]{24}$/.test(String(productId))) {
+        dbProduct = await Product.findById(productId).select("name stock soldOut status").lean();
+      }
+      if (!dbProduct) {
+        // No product found by ID — skip stock check for this item
+        // (allows guest/static-data products to proceed)
+        continue;
+      }
+
+      const dbStock = (dbProduct as any).stock ?? 1;
+      const dbSoldOut = (dbProduct as any).soldOut ?? false;
+      const dbStatus = (dbProduct as any).status ?? "Available";
+      const productName = (dbProduct as any).name ?? item.name;
+
+      if (dbStock === 0 || dbSoldOut || dbStatus === "Sold Out") {
+        console.warn(
+          `[verify-payment] Stock validation failed: "${productName}" is out of stock. Rejecting order.`
+        );
+        return NextResponse.json(
+          {
+            success: false,
+            message: `"${productName}" is currently out of stock. Please remove it from your cart and try again.`,
+          },
+          { status: 409 }
+        );
+      }
+
+      if (dbStock < item.quantity) {
+        console.warn(
+          `[verify-payment] Insufficient stock for "${productName}": requested ${item.quantity}, available ${dbStock}.`
+        );
+        return NextResponse.json(
+          {
+            success: false,
+            message: `Insufficient stock for "${productName}". Only ${dbStock} unit(s) available.`,
+          },
+          { status: 409 }
+        );
+      }
+    }
 
     const orderNumber = await generateOrderNumber();
 

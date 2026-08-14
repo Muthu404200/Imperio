@@ -134,7 +134,10 @@ export default function ContactPage() {
                 <Phone className="w-6 h-6 text-accent shrink-0" />
                 <div>
                   <h4 className="font-semibold uppercase tracking-wider text-sm mb-2">Telephone</h4>
-                  <p className="text-gray-400 text-sm leading-relaxed">+91 93846 22007</p>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    <a href="tel:+919551666436" className="hover:text-accent transition-colors block">+91 95516 66436 (Primary)</a>
+                    <a href="tel:+919384622007" className="hover:text-accent transition-colors block">+91 93846 22007 (Secondary)</a>
+                  </p>
                 </div>
               </div>
               <div className="flex gap-4">

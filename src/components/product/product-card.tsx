@@ -68,6 +68,12 @@ export function ProductCard({ product }: { product: Product }) {
       )
     : null;
 
+  // Determine out-of-stock using backend stock as the single source of truth
+  const isOutOfStock =
+    product.stock === 0 ||
+    product.soldOut === true ||
+    product.status === "Sold Out";
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -84,9 +90,10 @@ export function ProductCard({ product }: { product: Product }) {
       >
         {/* Badges */}
         <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
-          {product.isNew && <Badge>New</Badge>}
+          {isOutOfStock && <Badge variant="destructive">Sold Out</Badge>}
+          {!isOutOfStock && product.isNew && <Badge>New</Badge>}
 
-          {discount && discount > 0 && (
+          {!isOutOfStock && discount && discount > 0 && (
             <Badge variant="destructive">-{discount}%</Badge>
           )}
         </div>
@@ -139,14 +146,20 @@ export function ProductCard({ product }: { product: Product }) {
             isHovered ? "translate-y-0" : "translate-y-full"
           )}
         >
-          <Button
-            className="flex-1 shadow-lg bg-rich-black/90 backdrop-blur hover:bg-accent text-white hover:text-primary border border-white/10"
-            size="sm"
-            onClick={handleAddToCart}
-          >
-            <ShoppingBag className="w-4 h-4 mr-2" />
-            Add
-          </Button>
+          {isOutOfStock ? (
+            <div className="flex-1 flex items-center justify-center py-2 rounded-sm bg-rich-black/90 border border-red-500/50">
+              <span className="text-red-400 text-xs font-semibold uppercase tracking-widest">Sold Out</span>
+            </div>
+          ) : (
+            <Button
+              className="flex-1 shadow-lg bg-rich-black/90 backdrop-blur hover:bg-accent text-white hover:text-primary border border-white/10"
+              size="sm"
+              onClick={handleAddToCart}
+            >
+              <ShoppingBag className="w-4 h-4 mr-2" />
+              Add
+            </Button>
+          )}
 
           <Button
             className="w-10 px-0 shadow-lg bg-rich-black/90 backdrop-blur hover:bg-white/20 text-white border border-white/10"
