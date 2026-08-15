@@ -75,8 +75,8 @@ export async function POST(req: NextRequest) {
 
     const customerName = `${firstName.trim()} ${lastName.trim()}`;
     const subjectLine = subject?.trim()
-      ? `[Contact Form] ${subject.trim()} — from ${customerName}`
-      : `[Contact Form] New Message from ${customerName}`;
+      ? `New Contact Form Message — ${subject.trim()}`
+      : `New Contact Form Message`;
 
     // ── Build HTML email body ─────────────────────────────────
     const htmlBody = `<!DOCTYPE html>
