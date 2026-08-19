@@ -235,7 +235,12 @@ export async function POST(req: NextRequest) {
       orderStatus: "Confirmed",      // ← payment received, move straight to Confirmed
     });
 
-    // ── 4. Send email notifications (fire-and-forget) ────────
+    // ── 5. Send email notifications ────────────────────────
+    // IMPORTANT: We AWAIT here (not void/fire-and-forget) because Vercel
+    // serverless functions freeze execution the moment a response is returned.
+    // Using void caused email promises to be killed before completion — emails
+    // were never delivered. The order is already saved above, so an email
+    // failure here cannot affect the order record.
     const emailPayload = {
       orderNumber: order.orderNumber,
       customerName: order.customerName,
@@ -253,10 +258,25 @@ export async function POST(req: NextRequest) {
       createdAt: order.createdAt,
     };
 
-    void Promise.allSettled([
+    console.log(`[verify-payment] Admin order email: sending (${order.orderNumber})`);
+
+    const emailResults = await Promise.allSettled([
       sendCustomerOrderConfirmation(emailPayload),
       sendAdminOrderNotification(emailPayload),
     ]);
+
+    const [customerResult, adminResult] = emailResults;
+    if (customerResult.status === "rejected") {
+      console.error(`[verify-payment] Customer email failed (${order.orderNumber}):`, customerResult.reason);
+    } else {
+      console.log(`[verify-payment] Customer email: sent (${order.orderNumber})`);
+    }
+    if (adminResult.status === "rejected") {
+      console.error(`[verify-payment] Admin order email: failed (${order.orderNumber}):`, adminResult.reason);
+    } else {
+      console.log(`[verify-payment] Admin order email: sent successfully (${order.orderNumber})`);
+    }
+
 
     return NextResponse.json(
       {

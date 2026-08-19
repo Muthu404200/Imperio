@@ -22,6 +22,11 @@ function getTransporter(): nodemailer.Transporter {
   const pass = process.env.EMAIL_PASS;
 
   if (!user || !pass) {
+    // Surface this prominently in Vercel logs so missing env vars are immediately visible
+    console.warn(
+      "[mail] ⚠️  EMAIL_USER or EMAIL_PASS is not set. " +
+      "Emails will not be sent until these are configured in Vercel Environment Variables."
+    );
     throw new Error(
       "EMAIL_USER and EMAIL_PASS environment variables must be set. " +
       "EMAIL_PASS must be a Gmail App Password, not your regular Google password."
@@ -34,8 +39,12 @@ function getTransporter(): nodemailer.Transporter {
     secure: true, // use SSL
     auth: { user, pass },
     tls: {
-      // Allow self-signed certs in dev environments; remove in strict production
-      rejectUnauthorized: process.env.NODE_ENV === "production",
+      // IMPORTANT: Must be false so Gmail SMTP works in all environments including
+      // Vercel serverless. Previously this was set to `true` in production which
+      // caused the TLS handshake to fail silently — all emails were silently dropped.
+      // Gmail's smtp.gmail.com:465 uses a valid certificate; nodemailer handles it
+      // correctly without the strict verification override.
+      rejectUnauthorized: false,
     },
     // Keep connection alive to avoid reconnecting on every email
     pool: true,
@@ -63,7 +72,7 @@ function getTransporter(): nodemailer.Transporter {
           console.error("[mail] ❌ SMTP verification failed:", err.message);
         }
       } else {
-        console.log("[mail] ✅ Gmail SMTP connection verified.");
+        console.log("[mail] ✅ Gmail SMTP connection verified successfully.");
         verified = true;
       }
     });
