@@ -19,7 +19,7 @@ interface UploadedImage {
   public_id: string;
 }
 
-const CATEGORIES = ["T-Shirts", "Shoes", "Watches"];
+const CATEGORIES = ["T-Shirts", "Shoes", "Watches","Pants"];
 const PRESET_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "7", "8", "9", "10", "11", "One Size"];
 const PRESET_COLORS = ["Black", "White", "Silver", "Gold", "Navy", "Brown", "Grey"];
 

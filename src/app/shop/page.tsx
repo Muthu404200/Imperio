@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Filter, Search } from "lucide-react";
 import { cn } from "@/utils/cn";
 
-const CATEGORIES = ["All", "T-Shirts", "Shoes", "Watches"];
+const CATEGORIES = ["All", "T-Shirts", "Shoes", "Watches","Pants"];
 const SORTS = ["Recommended", "Price: Low to High", "Price: High to Low", "Newest"];
 
 function ShopContent() {

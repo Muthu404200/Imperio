@@ -320,7 +320,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ slug:
       </div>
 
       {/* Related Products */}
-      {relatedProducts.length > 0 && (
+      {/* {relatedProducts.length > 0 && (
         <div className="border-t border-white/10 pt-24">
           <SectionTitle
             title="Complete The Look"
@@ -329,7 +329,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ slug:
           />
           <ProductGrid products={relatedProducts} className="mt-12" />
         </div>
-      )}
+      )} */}
     </div>
   );
 }
