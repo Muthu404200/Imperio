@@ -51,6 +51,8 @@ interface Order {
   subtotal: number;
   tax?: number;
   shippingFee?: number;
+  discount?: number;
+  couponApplied?: string;
   total: number;
   items: OrderItem[];
   orderStatus: "Pending" | "Confirmed" | "Shipped" | "Delivered";
@@ -436,17 +438,37 @@ export default function AdminOrdersPage() {
               </div>
 
               {/* Payment Summary */}
-              <div className="p-4 bg-zinc-950 rounded-lg border border-zinc-800 flex justify-between items-center text-sm">
-                <div className="flex items-center gap-2">
-                  <CreditCard size={16} className="text-amber-400" />
-                  <span className="text-gray-400">Payment Method:</span>
-                  <span className="font-semibold text-white">{selectedOrder.paymentMethod || "UPI"}</span>
-                </div>
-                <div>
-                  <span className="text-gray-400 mr-2">Total Amount:</span>
-                  <span className="font-bold text-emerald-400 text-lg">
-                    {formatPrice(selectedOrder.total)}
+              <div className="p-4 bg-zinc-950 rounded-lg border border-zinc-800 space-y-2 text-xs">
+                <div className="flex justify-between items-center text-gray-400">
+                  <span>Subtotal:</span>
+                  <span className="text-white font-medium">
+                    {formatPrice(selectedOrder.subtotal || (selectedOrder.total - (selectedOrder.shippingFee || 0)))}
                   </span>
+                </div>
+                {selectedOrder.discount !== undefined && selectedOrder.discount > 0 && (
+                  <div className="flex justify-between items-center text-emerald-400">
+                    <span>Discount {selectedOrder.couponApplied ? `(${selectedOrder.couponApplied})` : ""}:</span>
+                    <span>-{formatPrice(selectedOrder.discount)}</span>
+                  </div>
+                )}
+                {selectedOrder.shippingFee !== undefined && (
+                  <div className="flex justify-between items-center text-gray-400">
+                    <span>Shipping Fee:</span>
+                    <span className="text-white font-medium">{formatPrice(selectedOrder.shippingFee)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between items-center border-t border-zinc-800 pt-2 text-sm font-semibold mt-1">
+                  <div className="flex items-center gap-2">
+                    <CreditCard size={16} className="text-amber-400" />
+                    <span className="text-gray-400">Payment Method:</span>
+                    <span className="font-semibold text-white">{selectedOrder.paymentMethod || "UPI"}</span>
+                  </div>
+                  <div>
+                    <span className="text-gray-400 mr-2">Total Amount:</span>
+                    <span className="font-bold text-emerald-400 text-lg">
+                      {formatPrice(selectedOrder.total)}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

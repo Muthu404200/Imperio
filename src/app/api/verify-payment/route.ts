@@ -3,6 +3,7 @@ import crypto from "crypto";
 import dbConnect from "@/lib/mongodb";
 import Order from "@/models/Order";
 import Product from "@/models/Product";
+import Coupon from "@/models/Coupon";
 import {
   sendCustomerOrderConfirmation,
   sendAdminOrderNotification,
@@ -44,6 +45,7 @@ interface VerifyPaymentBody {
     tax?: number;
     shippingFee: number;
     discount?: number;
+    couponApplied?: string;
     total: number;
   };
 }
@@ -138,12 +140,11 @@ export async function POST(req: NextRequest) {
       phone,
       shippingAddress,
       items,
-      subtotal,
       tax = 0,
-      shippingFee = 0,
-      discount = 0,
-      total,
+      couponApplied,
     } = orderPayload;
+
+    let serverSubtotal = 0;
 
     // ── 4. Stock validation — reject if any item is out of stock ──────────────
     for (const item of items) {
@@ -153,8 +154,12 @@ export async function POST(req: NextRequest) {
       let dbProduct = null;
       // Try MongoDB ObjectId lookup first, then slug
       if (/^[0-9a-fA-F]{24}$/.test(String(productId))) {
-        dbProduct = await Product.findById(productId).select("name stock soldOut status").lean();
+        dbProduct = await Product.findById(productId).select("name price stock soldOut status").lean();
       }
+
+      const priceToUse = dbProduct ? Number(dbProduct.price) : Number(item.price);
+      serverSubtotal += priceToUse * (Number(item.quantity) || 1);
+
       if (!dbProduct) {
         // No product found by ID — skip stock check for this item
         // (allows guest/static-data products to proceed)
@@ -193,6 +198,71 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // Server-side shipping fee calculation
+    const stateClean = shippingAddress.state?.trim().toLowerCase() || "";
+    const serverShippingFee = stateClean === "tamil nadu" ? 70 : 110;
+
+    // Server-side coupon discount validation & calculation
+    let serverDiscount = 0;
+    let validCouponCode = undefined;
+
+    if (couponApplied && couponApplied.trim()) {
+      const cleanCode = couponApplied.trim().toUpperCase();
+      const coupon = await Coupon.findOne({ code: cleanCode });
+
+      if (!coupon) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: `Invalid or expired coupon code "${cleanCode}" used. Payment cannot be verified.`,
+          },
+          { status: 400 }
+        );
+      }
+
+      if (!coupon.isActive) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: `Coupon "${cleanCode}" is inactive. Payment cannot be verified.`,
+          },
+          { status: 400 }
+        );
+      }
+
+      const now = new Date();
+      if (coupon.expiryDate && new Date(coupon.expiryDate) < now) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: `Coupon "${cleanCode}" has expired. Payment cannot be verified.`,
+          },
+          { status: 400 }
+        );
+      }
+
+      if (serverSubtotal < coupon.minCartAmount) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: `Order amount is below the minimum required amount (₹${coupon.minCartAmount}) for coupon "${cleanCode}".`,
+          },
+          { status: 400 }
+        );
+      }
+
+      if (coupon.discountType === "fixed") {
+        serverDiscount = coupon.discountValue;
+      } else if (coupon.discountType === "percentage") {
+        serverDiscount = Math.round((serverSubtotal * coupon.discountValue) / 100);
+      }
+
+      serverDiscount = Math.min(serverDiscount, serverSubtotal);
+      validCouponCode = cleanCode;
+    }
+
+    const serverTotal = serverSubtotal + serverShippingFee - serverDiscount;
+
     const orderNumber = await generateOrderNumber();
 
     const formattedItems = items.map((item) => ({
@@ -225,11 +295,12 @@ export async function POST(req: NextRequest) {
         country: shippingAddress.country?.trim() ?? "India",
       },
       items: formattedItems,
-      subtotal: Number(subtotal) || Number(total),
+      subtotal: serverSubtotal,
       tax: Number(tax),
-      shippingFee: Number(shippingFee),
-      discount: Number(discount),
-      total: Number(total),
+      shippingFee: serverShippingFee,
+      discount: serverDiscount,
+      couponApplied: validCouponCode,
+      total: serverTotal,
       paymentMethod: "Razorpay",
       paymentStatus: "Paid",        // ← confirmed by signature verification
       orderStatus: "Confirmed",      // ← payment received, move straight to Confirmed

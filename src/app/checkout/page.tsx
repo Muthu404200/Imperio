@@ -129,7 +129,72 @@ export default function CheckoutPage() {
   // Shipping: ₹70 inside Tamil Nadu, ₹110 outside Tamil Nadu.
   // Recalculates on every render as state changes.
   const shipping = state.trim().toLowerCase() === "tamil nadu" ? 70 : 110;
-  const total = subtotal + shipping;
+
+  // Coupon States
+  const [couponCode, setCouponCode] = React.useState("");
+  const [appliedCoupon, setAppliedCoupon] = React.useState<any | null>(null);
+  const [discount, setDiscount] = React.useState(0);
+  const [couponError, setCouponError] = React.useState<string | null>(null);
+  const [loadingCoupon, setLoadingCoupon] = React.useState(false);
+
+  // Recalculate discount dynamically when subtotal or appliedCoupon details change
+  React.useEffect(() => {
+    if (appliedCoupon) {
+      let newDiscount = 0;
+      if (appliedCoupon.discountType === "fixed") {
+        newDiscount = appliedCoupon.discountValue;
+      } else if (appliedCoupon.discountType === "percentage") {
+        newDiscount = Math.round((subtotal * appliedCoupon.discountValue) / 100);
+      }
+      newDiscount = Math.min(newDiscount, subtotal);
+      setDiscount(newDiscount);
+    } else {
+      setDiscount(0);
+    }
+  }, [subtotal, appliedCoupon]);
+
+  const handleApplyCoupon = async () => {
+    if (!couponCode.trim()) return;
+    setLoadingCoupon(true);
+    setCouponError(null);
+
+    try {
+      const res = await fetch("/api/coupons/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: couponCode.trim(), subtotal }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Invalid or expired coupon code");
+      }
+
+      setAppliedCoupon(data.coupon);
+      setDiscount(data.discountAmount);
+      setCouponError(null);
+      toast.success("Coupon applied successfully!");
+    } catch (err: any) {
+      console.error("Apply coupon error:", err);
+      setCouponError(err.message || "Invalid coupon code");
+      toast.error(err.message || "Invalid coupon code");
+      setAppliedCoupon(null);
+      setDiscount(0);
+    } finally {
+      setLoadingCoupon(false);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setDiscount(0);
+    setCouponCode("");
+    setCouponError(null);
+    toast.success("Coupon removed");
+  };
+
+  const total = Math.max(0, subtotal + shipping - discount);
 
   React.useEffect(() => {
     if (items.length === 0 && !isSubmitting) {
@@ -226,6 +291,8 @@ export default function CheckoutPage() {
     })),
     subtotal,
     shippingFee: shipping,
+    discount,
+    couponApplied: appliedCoupon?.code || "",
     total,
   });
 
@@ -241,7 +308,12 @@ export default function CheckoutPage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        amount: total * 100, // convert ₹ to paise
+        items: items.map((item) => ({
+          product: item._id || item.id,
+          quantity: item.quantity,
+        })),
+        state,
+        couponCode: appliedCoupon?.code || undefined,
         currency: "INR",
         receipt: `rcpt_${Date.now()}`,
       }),
@@ -688,10 +760,61 @@ export default function CheckoutPage() {
                 <span className="uppercase tracking-wider">Subtotal</span>
                 <span>{formatPrice(subtotal)}</span>
               </div>
+              {discount > 0 && (
+                <div className="flex justify-between text-sm text-emerald-400">
+                  <span className="uppercase tracking-wider">Coupon Discount ({appliedCoupon?.code})</span>
+                  <span>-{formatPrice(discount)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-sm text-gray-300">
                 <span className="uppercase tracking-wider">Shipping</span>
                 <span>{formatPrice(shipping)}</span>
               </div>
+            </div>
+
+            {/* Apply Coupon Form */}
+            <div className="pt-6 border-t border-white/10 space-y-3">
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Enter coupon code"
+                  value={couponCode}
+                  onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                  disabled={loadingCoupon || !!appliedCoupon}
+                  className="flex-1 bg-dark-gray border border-white/10 rounded-sm px-3 py-2 text-sm uppercase placeholder:normal-case focus:outline-none focus:border-accent text-white disabled:opacity-50 font-mono tracking-wider"
+                />
+                {appliedCoupon ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleRemoveCoupon}
+                    className="border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs px-4 h-10 shrink-0"
+                  >
+                    Remove
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleApplyCoupon}
+                    disabled={loadingCoupon || !couponCode.trim()}
+                    className="border-white/20 text-white hover:bg-white/10 text-xs px-4 h-10 shrink-0"
+                  >
+                    {loadingCoupon ? "..." : "Apply"}
+                  </Button>
+                )}
+              </div>
+              {couponError && (
+                <p className="text-xs text-red-400 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  {couponError}
+                </p>
+              )}
+              {appliedCoupon && (
+                <p className="text-xs text-emerald-400 font-semibold uppercase tracking-wider">
+                  Coupon applied successfully!
+                </p>
+              )}
             </div>
 
             <div className="flex justify-between items-end border-t border-white/10 pt-6 mt-6">

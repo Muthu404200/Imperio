@@ -51,6 +51,8 @@ export async function GET(
       subtotal: order.subtotal,
       tax: order.tax,
       shippingFee: order.shippingFee,
+      discount: order.discount || 0,
+      couponApplied: order.couponApplied || "",
       items: Array.isArray(order.items)
         ? order.items.map((item: any) => ({
             name: item.name,

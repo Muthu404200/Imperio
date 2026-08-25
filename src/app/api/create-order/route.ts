@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import razorpay from "@/lib/razorpay";
+import dbConnect from "@/lib/mongodb";
+import { Product, Coupon } from "@/models";
 
 /** Minimum transaction amount enforced by Razorpay: ₹1 = 100 paise */
 const MIN_AMOUNT_PAISE = 100;
@@ -33,22 +35,104 @@ function isRazorpayApiError(e: unknown): e is RazorpayApiError {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { amount, currency = "INR", receipt } = body as {
-      amount: unknown;
+    const { items, state = "Tamil Nadu", couponCode, currency = "INR", receipt } = body as {
+      items: Array<{ product: string; quantity: number }>;
+      state?: string;
+      couponCode?: string;
       currency?: string;
       receipt?: string;
     };
 
-    // ── Validate amount ──────────────────────────────────────
-    if (amount === undefined || amount === null) {
+    if (!items || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json(
-        { success: false, message: "amount is required" },
+        { success: false, message: "Cart items are required to create an order" },
         { status: 400 }
       );
     }
 
-    const amountPaise = Number(amount);
-    if (isNaN(amountPaise) || amountPaise < MIN_AMOUNT_PAISE) {
+    await dbConnect();
+
+    // Recalculate subtotal using prices directly from the database
+    let subtotal = 0;
+    for (const item of items) {
+      const productId = item.product;
+      if (!productId) {
+        return NextResponse.json(
+          { success: false, message: "Product ID is required for each cart item" },
+          { status: 400 }
+        );
+      }
+      
+      const dbProduct = await Product.findById(productId).select("price stock soldOut status").lean();
+      if (!dbProduct) {
+        return NextResponse.json(
+          { success: false, message: "One of the products in your cart was not found" },
+          { status: 404 }
+        );
+      }
+
+      if (dbProduct.stock <= 0 || dbProduct.soldOut || dbProduct.status === "Sold Out") {
+        return NextResponse.json(
+          { success: false, message: `Product is out of stock` },
+          { status: 409 }
+        );
+      }
+
+      const qty = Number(item.quantity) || 1;
+      subtotal += Number(dbProduct.price) * qty;
+    }
+
+    // Recalculate shipping fee based on state
+    const shippingFee = state.trim().toLowerCase() === "tamil nadu" ? 70 : 110;
+
+    // Recalculate discount
+    let discount = 0;
+    if (couponCode && couponCode.trim()) {
+      const cleanCode = couponCode.trim().toUpperCase();
+      const coupon = await Coupon.findOne({ code: cleanCode });
+
+      if (!coupon) {
+        return NextResponse.json(
+          { success: false, message: "Invalid or expired coupon code" },
+          { status: 400 }
+        );
+      }
+
+      if (!coupon.isActive) {
+        return NextResponse.json(
+          { success: false, message: "This coupon is inactive" },
+          { status: 400 }
+        );
+      }
+
+      const now = new Date();
+      if (coupon.expiryDate && new Date(coupon.expiryDate) < now) {
+        return NextResponse.json(
+          { success: false, message: "This coupon has expired" },
+          { status: 400 }
+        );
+      }
+
+      if (subtotal < coupon.minCartAmount) {
+        return NextResponse.json(
+          { success: false, message: `Minimum order amount to use this coupon is ₹${coupon.minCartAmount}` },
+          { status: 400 }
+        );
+      }
+
+      if (coupon.discountType === "fixed") {
+        discount = coupon.discountValue;
+      } else if (coupon.discountType === "percentage") {
+        discount = Math.round((subtotal * coupon.discountValue) / 100);
+      }
+
+      discount = Math.min(discount, subtotal);
+    }
+
+    const total = subtotal + shippingFee - discount;
+    const amountPaise = Math.round(total * 100);
+
+    if (amountPaise < MIN_AMOUNT_PAISE) {
       return NextResponse.json(
         {
           success: false,
@@ -81,6 +165,10 @@ export async function POST(req: NextRequest) {
         order_id: order.id,
         amount: order.amount,
         currency: order.currency,
+        subtotal,
+        shippingFee,
+        discount,
+        total,
       },
       { status: 201 }
     );

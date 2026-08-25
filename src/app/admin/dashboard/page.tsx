@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, ShoppingBag, ShoppingCart, Users, Settings, LogOut } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, ShoppingCart, Users, Settings, LogOut, Ticket } from "lucide-react";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -73,6 +73,12 @@ export default function AdminDashboardPage() {
       description: "Browse registered customer details, order histories, contact information, and account details.",
       href: "/admin/customers",
       icon: Users,
+    },
+    {
+      title: "Coupons Management",
+      description: "Create, view, and delete/deactivate promo coupons and customer discounts.",
+      href: "/admin/coupons",
+      icon: Ticket,
     },
     {
       title: "Store Settings",
