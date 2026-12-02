@@ -15,7 +15,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
-              Elevating modern fashion with premium materials and unparalleled craftsmanship. Discover the epitome of luxury.
+              Discover quality products that match your style. From stylish T-shirts and elegant watches to everyday essentials, Imperio brings you quality, comfort and great value — all in one place.
             </p>
             <div className="flex items-center gap-4">
               <a href="#" className="p-2 bg-dark-gray rounded-full text-gray-400 hover:text-accent hover:bg-white/10 transition-colors">

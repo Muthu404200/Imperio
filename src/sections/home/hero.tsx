@@ -17,7 +17,7 @@ export function Hero() {
       <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
         <Image
           src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000&auto=format&fit=crop"
-          alt="Luxury Fashion Campaign"
+          alt="Imperio Apparel and Accessories Collection"
           fill
           className="object-cover object-top brightness-50"
           priority
@@ -50,9 +50,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-gray-300 max-w-xl mx-auto text-lg md:text-xl mb-10 font-light"
+          className="text-gray-300 max-w-2xl mx-auto text-lg md:text-xl mb-10 font-light"
         >
-          Discover our curated collection of premium t-shirts, exclusive footwear, and masterful timepieces.
+          Discover quality products that match your style. From stylish T-shirts and elegant watches to everyday essentials, Imperio brings you quality, comfort and great value — all in one place.
         </motion.p>
         
         <motion.div

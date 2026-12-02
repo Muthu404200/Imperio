@@ -43,12 +43,12 @@ export default function AboutPage() {
         >
           <h2 className="text-3xl font-serif font-bold text-white uppercase tracking-wider mb-6">A Legacy of Excellence</h2>
           <p>
-            Established with a singular vision, Luxe was born out of a desire to create fashion that transcends the ephemeral nature of trends. We believe that true luxury lies in the uncompromising quality of materials and the mastery of the artisans who shape them.
+            Discover quality products that match your style. From stylish T-shirts and elegant watches to everyday essentials, Imperio brings you quality, comfort and great value — all in one place.
           </p>
           <p>
-            Every piece bearing our name has undergone a rigorous journey—from the selection of the finest raw materials to the meticulous craftsmanship that brings our designs to life. Our dedication to this process ensures that each item is not merely worn, but experienced.
+            Every product in our collection is thoughtfully chosen for everyday comfort, durability, and style—from casual T-shirts and watches to clothing, accessories, and daily essentials built for modern living.
           </p>
-          <div className="grid grid-cols-2 gap-8 pt-8 border-t border-white/10 mt-12">
+          {/* <div className="grid grid-cols-2 gap-8 pt-8 border-t border-white/10 mt-12">
             <div>
               <p className="text-4xl font-serif font-bold text-accent mb-2">2014</p>
               <p className="text-sm uppercase tracking-widest">Founded</p>
@@ -57,7 +57,7 @@ export default function AboutPage() {
               <p className="text-4xl font-serif font-bold text-accent mb-2">1M+</p>
               <p className="text-sm uppercase tracking-widest">Happy Clients</p>
             </div>
-          </div>
+          </div> */}
         </motion.div>
       </div>
     </div>

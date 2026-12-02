@@ -20,7 +20,7 @@ export function BrandStory() {
           >
             <Image
               src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop"
-              alt="Luxe Craftsmanship"
+              alt="Imperio Collection"
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -41,10 +41,10 @@ export function BrandStory() {
             </h2>
             <div className="space-y-6 text-gray-400 font-light leading-relaxed mb-10">
               <p>
-                Founded on the principles of uncompromising quality and meticulous attention to detail, Luxe has redefined the landscape of modern luxury.
+                Discover quality products that match your style. From stylish T-shirts and elegant watches to everyday essentials, Imperio brings you quality, comfort and great value — all in one place.
               </p>
               <p>
-                Every piece in our collection is a testament to the artisan's touch—from the hand-stitched leather of our footwear to the precision engineering of our chronographs. We believe that true luxury is not just seen, but felt.
+                Every item in our collection is selected with care—combining comfortable fabrics, versatile designs, and dependable quality for your everyday wardrobe and lifestyle.
               </p>
             </div>
             <div>
