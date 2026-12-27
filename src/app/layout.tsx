@@ -31,17 +31,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
     template: "%s | Imperio",
-    default: "Imperio | Premium Fashion, Shoes & Watches | Tamil Nadu, India",
+    default: "Imperio | T-Shirts, Watches, Clothing & Everyday Essentials",
   },
   description:
-    "Discover the finest luxury apparel, designer shoes & hand-crafted timepieces in Tamil Nadu, India. Shop premium T-Shirts, Shoes, and Watches with express delivery across India.",
+    "Discover quality products that match your style. From stylish T-shirts and elegant watches to everyday essentials, Imperio brings you quality, comfort and great value — all in one place.",
   keywords: [
-    "premium fashion India",
-    "luxury t-shirts Chennai",
-    "designer shoes Tamil Nadu",
-    "luxury watches India",
-    "modern luxury fashion",
-    "online luxury shopping India",
+    "Imperio",
+    "stylish t-shirts India",
+    "watches online India",
+    "clothing and accessories",
+    "everyday essentials India",
+    "online shopping Chennai",
   ],
   authors: [{ name: "Imperio" }],
   alternates: {
@@ -56,16 +56,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: BASE_URL,
-    title: "Imperio | Premium Fashion, Shoes & Watches | Tamil Nadu, India",
+    title: "Imperio | T-Shirts, Watches, Clothing & Everyday Essentials",
     description:
-      "Discover the finest luxury apparel, designer shoes & hand-crafted timepieces in Tamil Nadu, India. Shop high-end T-Shirts, Shoes, and Watches.",
+      "Discover quality products that match your style. From stylish T-shirts and elegant watches to everyday essentials, Imperio brings you quality, comfort and great value — all in one place.",
     siteName: "Imperio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Imperio | Premium Fashion, Shoes & Watches | Tamil Nadu, India",
+    title: "Imperio | T-Shirts, Watches, Clothing & Everyday Essentials",
     description:
-      "Discover the finest luxury apparel, designer shoes & hand-crafted timepieces in Tamil Nadu, India.",
+      "Discover quality products that match your style. From stylish T-shirts and elegant watches to everyday essentials, Imperio brings you quality, comfort and great value — all in one place.",
   },
 };
 

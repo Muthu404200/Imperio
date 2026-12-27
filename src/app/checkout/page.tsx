@@ -128,7 +128,7 @@ export default function CheckoutPage() {
 
   // Shipping: ₹70 inside Tamil Nadu, ₹110 outside Tamil Nadu.
   // Recalculates on every render as state changes.
-  const shipping = state.trim().toLowerCase() === "tamil nadu" ? 70 : 110;
+  const shipping = state.trim().toLowerCase() === "tamil nadu" ? 50 : 110;
 
   // Coupon States
   const [couponCode, setCouponCode] = React.useState("");
