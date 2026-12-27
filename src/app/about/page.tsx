@@ -26,7 +26,7 @@ export default function AboutPage() {
           className="relative aspect-square rounded-sm overflow-hidden"
         >
           <Image 
-            src="https://images.unsplash.com/photo-1558769132-cb1fac0840d2?q=80&w=1600&auto=format&fit=crop" 
+            src="https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
             alt="Atelier" 
             fill 
             className="object-cover"
